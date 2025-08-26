@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramya • Portfolio</title>
+  <meta name="description" content="Simple, responsive developer portfolio built with pure HTML & CSS." />
+  <style>
+    :root{
+      --bg: #0b0e14;
+      --surface: #121826;
+      --muted: #9aa4b2;
+      --text: #eef2f6;
+      --brand: #7c5cff;
+      --brand-2: #4fd1c5;
+      --ring: rgba(124,92,255,0.35);
+      --card: #0f1422;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f8fb;
+        --surface: #ffffff;
+        --muted: #5b6472;
+        --text: #0f1222;
+        --brand: #5c3bff;
+        --brand-2: #2db2a7;
+        --ring: rgba(92,59,255,0.2);
+        --card: #ffffff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, var(--bg), var(--surface));
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; display: block; }
+    .container{ width: min(1100px, 92%); margin: 0 auto; }
+
+    /* ====== Header ====== */
+    header{
+      position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(140%) blur(8px);
+      background: color-mix(in hsl, var(--surface) 70%, transparent);
+      border-bottom: 1px solid color-mix(in hsl, var(--muted) 30%, transparent);
+    }
+    .nav{
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0;
+    }
+    .logo{ font-weight: 800; letter-spacing: .5px; }
+    .logo span{ color: var(--brand); font-size: 32px; }
+    .nav a{ opacity: .9; padding: .4rem .7rem; border-radius: 10px; }
+    .nav a:hover{ background: color-mix(in hsl, var(--brand) 12%, transparent); }
+
+    /* ====== Hero ====== */
+    .hero{ display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; padding: 4rem 0 3rem; }
+    .hero h1{ font-size: clamp(2rem, 4vw + .5rem, 3.25rem); line-height: 1.15; margin: 0 0 .6rem; }
+    .hero p{ color: var(--muted); margin: 0 0 1.2rem; }
+    .cta{ display: flex; gap: .8rem; flex-wrap: wrap; }
+    .btn{
+      display: inline-block; padding: .8rem 1rem; border-radius: 14px; border: 1px solid transparent; font-weight: 600;
+      transition: transform .08s ease, box-shadow .2s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: white; box-shadow: 0 8px 24px var(--ring); }
+    .btn.ghost{ border-color: color-mix(in hsl, var(--muted) 25%, transparent); color: var(--text); }
+
+    .hero-card{
+      background: radial-gradient(80% 80% at 20% 0%, color-mix(in hsl, var(--brand) 12%, transparent), transparent 70%), var(--card);
+      border: 1px solid color-mix(in hsl, var(--muted) 18%, transparent);
+      padding: 1.2rem; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .hero-card .grid{ display: grid; grid-template-columns: repeat(3,1fr); gap: .8rem; }
+    .tile{
+      background: linear-gradient(180deg, color-mix(in hsl, var(--surface) 65%, transparent), transparent);
+      border: 1px solid color-mix(in hsl, var(--muted) 15%, transparent);
+      padding: 1rem; border-radius: 14px; text-align: center; font-size: .95rem;
+    }
+
+    /* ====== Sections ====== */
+    section{ padding: 3rem 0; }
+    section h2{ font-size: 1.6rem; margin: 0 0 .6rem; }
+    .muted{ color: var(--muted); margin: 0 0 1.2rem; }
+
+    /* About */
+    .about{ display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .about .card{
+      background: var(--card); border: 1px solid color-mix(in hsl, var(--muted) 18%, transparent);
+      padding: 1.2rem; border-radius: 16px;
+    }
+
+    /* Skills */
+    .chips{ display:flex; flex-wrap: wrap; gap: .6rem; }
+    .chip{ padding: .45rem .7rem; border-radius: 999px; font-size: .9rem; background: color-mix(in hsl, var(--brand) 12%, transparent); border: 1px solid color-mix(in hsl, var(--muted) 20%, transparent); }
+
+    /* Projects */
+    .grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card{
+      background: var(--card); border: 1px solid color-mix(in hsl, var(--muted) 18%, transparent);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .12s ease, box-shadow .2s ease;
+    }
+    .card:hover{ transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .card img{ aspect-ratio: 16/9; object-fit: cover; }
+    .card .body{ padding: 1rem; }
+    .card .title{ font-weight: 700; margin: 0 0 .2rem; }
+    .card .desc{ color: var(--muted); font-size: .95rem; }
+
+    /* Contact */
+    form{ display: grid; gap: .9rem; }
+    input, textarea{
+      width: 100%; padding: .8rem 1rem; border-radius: 12px; border: 1px solid color-mix(in hsl, var(--muted) 25%, transparent); background: var(--surface); color: var(--text);
+    }
+    input:focus, textarea:focus{ outline: 3px solid var(--ring); border-color: transparent; }
+    textarea{ min-height: 140px; resize: vertical; }
+
+    /* Footer */
+    footer{ padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+    .foot{ display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .social{ display: flex; gap: .6rem; }
+    .social a{ padding: .45rem .7rem; border-radius: 10px; border: 1px solid color-mix(in hsl, var(--muted) 25%, transparent); }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .about{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+.image{
+    height: 200px;
+    width:200px;
+    border-radius: 100%;
+    border: 5px solid rgba(0,0,0,.25);
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><span>My Portfolio</span></div>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="home">
+        
+            
+      <div>
+        <img class="image" src="my image.jpg" alt="logo">
+        <h1>Hi, I'm Ramya — a developer who loves clean UIs using HTML & CSS.</h1>
+        <p>BCA (2nd Year) student at Chikkanna Arts & Science College, Tirupur- aspiring Software Engineer passionate about web technologies, problem-solving, and clean, accessible Ul.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="grid">
+          <div class="tile"><strong>HTML</strong><br></div>
+          <div class="tile"><strong>CSS</strong><br></div>
+          <div class="tile"><strong>JavaScript</strong><br></div>
+          <div class="tile"><strong>Java</strong><br></div>
+          <div class="tile"><strong>Mysql</strong><br></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About</h2>
+      <p class="muted">I craft simple, accessible interfaces and robust backends. Recently I’ve been building internal dashboards and delivery tracking for small businesses.</p>
+      <div class="about">
+        <div class="card">
+          <h3>What I Do</h3>
+          <ul>
+            <li>Design and build responsive web apps</li>
+            <li>REST APIs with authentication</li>
+            <li>Dashboards, charts, and data pipelines</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Highlights</h3>
+          <ul>
+            <li>Optimized MySQL queries to cut page load by 40%</li>
+            <li>Implemented delivery chart module in Laravel</li>
+            <li>Shipped 3 React single‑page apps</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What I Studied</h3>
+          <ul>
+            <li>I'm Currently Pursuing My Bachelor of Computer Applications in Chikkanna Government Arts College - Tiruppur </li>
+            <li>I completed my Higher Secondary Certificate (HSC) with 75.8% at a Government School </li>
+            <li>I completed my Higher Secondary Certificate (HSC) with 67.5% at a Government School</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="muted">A compact set of tools I reach for often.</p>
+      <div class="chips">
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">Java</span>
+      </div>
+    </section>
+
+    <!-- Projects -->
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="muted">Phone no:7418082395</p>
+      <p class="muted">Email: mramyameena10@gmail.com</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="social">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
